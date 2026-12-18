@@ -32,6 +32,10 @@ dependencies:
   fl_chart: ^0.66.0
   file_selector: ^1.1.0
 
+  # SMS reading (Android only)
+  flutter_sms_inbox: ^1.0.5
+  permission_handler: 12.0.1
+
 dependency_overrides:
   app_links: ^7.2.2
   passkeys_windows: ^0.1.5
