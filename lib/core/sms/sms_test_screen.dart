@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'sms_categorizer.dart';
 import 'sms_transaction_store.dart';
 
 /// Screen that shows the transactions read from SMS.
@@ -42,7 +43,9 @@ class SmsTestScreen extends StatelessWidget {
                         color: color,
                       ),
                       title: Text(t.description),
-                      subtitle: Text(t.date.toString().substring(0, 16)),
+                      subtitle: Text(
+                        '${SmsCategorizer.categorize(t)} · ${t.date.toString().substring(0, 16)}',
+                      ),
                       trailing: Text(
                         '${t.isExpense ? '-' : '+'} LKR ${t.amount.toStringAsFixed(2)}',
                         style: TextStyle(
