@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/document_view_model.dart';
 import 'package:billfold/core/sms/sms_test_screen.dart';
+import 'package:billfold/core/sms/sms_transaction_store.dart';
 
 class DocumentStore {
   static final DocumentStore _instance = DocumentStore._internal();
@@ -65,6 +66,22 @@ class _DashboardViewState extends State<DashboardView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<DashboardViewModel>().loadAll();
     });
+    // SMS: update this screen when SMS transactions change,
+    // and read the inbox silently if permission was already given.
+    _sms.addListener(_onSmsChanged);
+    _sms.load(askPermission: false);
+  }
+
+  final SmsTransactionStore _sms = SmsTransactionStore();
+
+  void _onSmsChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _sms.removeListener(_onSmsChanged);
+    super.dispose();
   }
 
   Future<void> _onUploadPDF() async {
@@ -608,7 +625,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  '${vm.currency} ${vm.totalIncome.toStringAsFixed(0)}',
+                                  '${vm.currency} ${(vm.totalIncome + _sms.totalIncome).toStringAsFixed(0)}',
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
@@ -646,7 +663,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  '${vm.currency} ${vm.totalExpenses.toStringAsFixed(0)}',
+                                  '${vm.currency} ${(vm.totalExpenses + _sms.totalExpense).toStringAsFixed(0)}',
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
