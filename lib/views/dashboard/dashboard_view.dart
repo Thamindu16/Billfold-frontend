@@ -8,6 +8,7 @@ import '../chat/ai_chat_view.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/dashboard_view_model.dart';
 import '../../view_models/document_view_model.dart';
+import 'package:billfold/core/sms/sms_test_screen.dart';
 
 class DocumentStore {
   static final DocumentStore _instance = DocumentStore._internal();
@@ -281,6 +282,23 @@ class _DashboardViewState extends State<DashboardView> {
                     const SizedBox(height: 6),
                     ListTile(
                       leading: Icon(
+                        Icons.sms_outlined,
+                        color: isDarkMode ? Colors.white54 : Colors.black54,
+                      ),
+                      title: Text(
+                        'SMS transactions',
+                        style: TextStyle(
+                          color: isDarkMode ? Colors.white70 : Colors.black87,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.pop(context);
+                        _navigateToPage(const SmsTestScreen());
+                      },
+                    ),
+                    const SizedBox(height: 6),
+                    ListTile(
+                      leading: Icon(
                         Icons.settings_outlined,
                         color: isDarkMode ? Colors.white54 : Colors.black54,
                       ),
@@ -489,6 +507,73 @@ class _DashboardViewState extends State<DashboardView> {
                                 fontSize: 12,
                                 color: Color(0xFF94A3B8),
                               ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    // NEW: read bank SMS card
+                    GestureDetector(
+                      onTap: () => _navigateToPage(const SmsTestScreen()),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: isDarkMode
+                              ? const Color(0xFF1E293B).withValues(alpha: 0.6)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: isDarkMode
+                                ? const Color(0xFF334155)
+                                : Colors.grey.shade300,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: const Color(
+                                  0xFF10B981,
+                                ).withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Icon(
+                                Icons.sms_outlined,
+                                color: Color(0xFF34D399),
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Read bank SMS',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                      color: isDarkMode
+                                          ? Colors.white
+                                          : Colors.black87,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  const Text(
+                                    'Import transactions from your SMS inbox',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xFF94A3B8),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(
+                              Icons.chevron_right,
+                              color: Color(0xFF94A3B8),
                             ),
                           ],
                         ),
